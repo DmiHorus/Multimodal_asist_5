@@ -1,0 +1,34 @@
+ГЕНЕРАЦИЯ ИЗОБРАЖЕНИЙ — УСТАНОВКА
+================================
+
+Документация перенесена в:
+  docs/IMAGE_GENERATION.md  — полное руководство
+  README.md                 — раздел «Генерация изображений»
+  .env.example              — DALLE_MODEL=gpt-image-1
+
+БЫСТРЫЙ СТАРТ
+-------------
+
+1. pip install -r requirements.txt
+2. В .env: OPENAI_API_KEY=..., DALLE_MODEL=gpt-image-1
+3. python main.py
+4. /vision → «Нарисуй кота на кухне»
+   или /image описание картинки
+
+ПРОВЕРКА
+--------
+
+  tail -f bot.log
+
+  Ожидаемое:
+  Generating image with gpt-image-1: ...
+  Image saved to: data/generated_images/...
+
+TROUBLESHOOTING
+---------------
+
+  model does not exist  → DALLE_MODEL=gpt-image-1
+  Unknown parameter style → обновите код (исправлено в v1.2.0)
+  billing/quota         → проверьте баланс API
+
+См. CHANGELOG.md v1.2.0

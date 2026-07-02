@@ -1,0 +1,73 @@
+Assistant Flow — Project Structure
+===================================
+
+Multimodal_asist_5/
+│
+├── main.py                         # Entry point, RAG indexing, command menu
+├── bot.py                          # pyTelegramBotAPI instance
+├── config.py                       # Configuration and env vars
+├── requirements.txt
+├── test_bot.py                     # Quick bot test
+│
+├── handlers/
+│   ├── start.py                    # /start, /help, /reset, /stats
+│   ├── text.py                     # Text, /mode, /text, /sts, /vision, /rag, /image
+│   ├── voice.py                    # Voice, /voice, /voices
+│   ├── image.py                    # Photos and image documents (Vision)
+│   └── document_upload.py          # Document upload (optional, not wired)
+│
+├── services/
+│   ├── openai_client.py            # GPT, Whisper, TTS, Vision
+│   ├── router.py                   # Request routing
+│   ├── stt.py                      # Speech-to-Text
+│   ├── tts.py                      # Text-to-Speech
+│   ├── vision.py                   # Image analysis
+│   └── image_generation.py         # Image generation (gpt-image-1)
+│
+├── rag/
+│   ├── loader.py                   # PDF/TXT/MD loader
+│   ├── index.py                    # ChromaDB vector index
+│   └── query.py                    # RAG queries + auto-detect
+│
+├── utils/
+│   ├── bot_commands.py             # Telegram command menu
+│   ├── helpers.py                  # Sessions, ffmpeg, send_plain
+│   └── logging.py
+│
+├── tests/
+│   ├── test_text.py
+│   ├── test_stt.py
+│   ├── test_rag.py
+│   └── test_image_generation.py
+│
+├── examples/
+│   └── image_generation_examples.py
+│
+├── data/
+│   ├── documents/                  # RAG source documents
+│   ├── chroma_db/                  # Vector DB (auto-created)
+│   └── generated_images/           # Temp generated images
+│
+├── docs/
+│   ├── README.md                   # Documentation index
+│   └── IMAGE_GENERATION.md
+│
+├── Documentation (root)
+│   ├── README.md                   # Main documentation
+│   ├── START_HERE.md               # Quick start
+│   ├── RAG_GUIDE.md
+│   ├── VISUAL_GUIDE.md
+│   ├── PROXYAPI_SETUP.md
+│   ├── CHANGELOG.md
+│   └── lesson.md                   # Course materials
+│
+├── .env                            # Secrets (not in git)
+├── .env.example                    # Env template
+└── bot.log                         # Application logs
+
+Technologies
+============
+Python 3.10+ | pyTelegramBotAPI | OpenAI API | LangChain | ChromaDB
+FFmpeg | pytest | asyncio
+
+Version: 1.2.0 | Updated: 2026-07-02
